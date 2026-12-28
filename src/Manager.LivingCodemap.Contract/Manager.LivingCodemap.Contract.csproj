@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+	<AssemblyName>LivingCodemap.Manager.Contract</AssemblyName>
+	<RootNamespace>LivingCodemap.Manager.Contract</RootNamespace>
+  </PropertyGroup>
+</Project>

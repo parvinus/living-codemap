@@ -2,11 +2,21 @@
 
 Living Codemap is a local code-reuse map for AI coding agents.
 
-It indexes a selected project on the user's machine and stores symbol metadata, code relationships, and search embeddings in a project-local database. It does not send source code or code metadata to a remote service.
+It indexes a selected project on the user's machine and stores symbol metadata and file hashes in a project-local codemap file. Vector embeddings and database storage are planned for later phases. It does not send source code or code metadata to a remote service.
 
 ## Status
 
-This repository is an initial scaffold. The package, local container, C# analyzer, and agent query service will be added in phases.
+Phase 1 has a working C# solution indexer. It extracts public and internal types, methods, properties, and fields. It writes a local JSON codemap. The vector database, local embeddings, and agent query service will be added in later phases.
+
+## Run the indexer
+
+From the repository root, run:
+
+```powershell
+dotnet run --project src\Client.LivingCodemap.Cli\Client.LivingCodemap.Cli.csproj -- index --solution LivingCodemap.slnx
+```
+
+The command writes `.living-codemap\codemap.json` beside the solution. Use `--output` to select another local path.
 
 ## Design goals
 

@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Access.LivingCodemap.Contract/Access.LivingCodemap.Contract.csproj" />
+    <Project Path="src/Access.LivingCodemap.Service/Access.LivingCodemap.Service.csproj" />
+    <Project Path="src/Client.LivingCodemap.Cli/Client.LivingCodemap.Cli.csproj" />
+    <Project Path="src/Infrastructure.LivingCodemap.Analyzers/Infrastructure.LivingCodemap.Analyzers.csproj" />
+    <Project Path="src/Infrastructure.LivingCodemap.Definitions/Infrastructure.LivingCodemap.Definitions.csproj" />
+    <Project Path="src/Manager.LivingCodemap.Contract/Manager.LivingCodemap.Contract.csproj" />
+    <Project Path="src/Manager.LivingCodemap.Service/Manager.LivingCodemap.Service.csproj" />
+  </Folder>
+</Solution>

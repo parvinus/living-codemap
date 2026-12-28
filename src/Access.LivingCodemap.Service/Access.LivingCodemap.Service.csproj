@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+	<AssemblyName>LivingCodemap.Access.Service</AssemblyName>
+	<RootNamespace>LivingCodemap.Access.Service</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+	<ProjectReference Include="..\Access.LivingCodemap.Contract\Access.LivingCodemap.Contract.csproj" />
+	<ProjectReference Include="..\Infrastructure.LivingCodemap.Definitions\Infrastructure.LivingCodemap.Definitions.csproj" />
+  </ItemGroup>
+</Project>

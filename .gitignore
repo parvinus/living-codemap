@@ -7,4 +7,5 @@ obj/
 .env
 .env.*
 data/
+.living-codemap/
 *.db

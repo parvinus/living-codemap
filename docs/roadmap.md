@@ -4,7 +4,9 @@
 - [x] Define local-only storage and Docker deployment.
 - [x] Select Apache License 2.0 with the Commons Clause condition as the working license.
 - [ ] Obtain legal review before public release.
-- [ ] Build the reusable package and C# analyzer.
+- [x] Build the initial package contracts and C# analyzer.
+- [x] Write a project-local JSON structural codemap.
+- [ ] Package the indexer for installation by other projects.
 - [ ] Build the local vector database container.
 - [ ] Build the local agent query service.
 - [ ] Publish the Living Codemap package.

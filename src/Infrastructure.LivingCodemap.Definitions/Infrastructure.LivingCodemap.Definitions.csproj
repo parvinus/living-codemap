@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+	<AssemblyName>LivingCodemap.Infrastructure.Definitions</AssemblyName>
+	<RootNamespace>LivingCodemap.Infrastructure.Definitions</RootNamespace>
+  </PropertyGroup>
+</Project>
