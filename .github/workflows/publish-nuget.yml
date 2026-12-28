@@ -1,0 +1,87 @@
+name: Publish NuGet packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      nuget_user:
+        description: NuGet.org profile name (not an email address)
+        required: true
+        type: string
+      version:
+        description: Package version
+        required: true
+        default: 0.1.0-alpha.1
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Verify release commit
+        shell: bash
+        run: |
+          if [[ "${GITHUB_REF}" != "refs/heads/main" ]]; then
+            echo "NuGet publication is allowed only from main."
+            exit 1
+          fi
+
+      - name: Build
+        run: dotnet build LivingCodemap.slnx -c Release -p:Version=${{ inputs.version }}
+
+      - name: Pack
+        run: dotnet pack LivingCodemap.slnx -c Release -o artifacts/packages --no-build -p:Version=${{ inputs.version }}
+
+      - name: Validate package set
+        shell: bash
+        run: |
+          package_ids=(
+            LivingCodemap.Access.Contract
+            LivingCodemap.Engine.Analysis.Contract
+            LivingCodemap.Infrastructure.Definitions
+            LivingCodemap.Manager.Contract
+            LivingCodemap.Access.Service
+            LivingCodemap.Engine.Analysis.Service
+            LivingCodemap.Manager.Service
+            LivingCodemap.Infrastructure.Hosting
+            LivingCodemap.Tool
+          )
+          for package_id in "${package_ids[@]}"; do
+            test -f "artifacts/packages/${package_id}.${{ inputs.version }}.nupkg"
+          done
+
+      - name: Request temporary NuGet API key
+        uses: NuGet/login@v1
+        id: nuget
+        with:
+          user: ${{ inputs.nuget_user }}
+
+      - name: Publish packages
+        shell: bash
+        run: |
+          package_ids=(
+            LivingCodemap.Access.Contract
+            LivingCodemap.Engine.Analysis.Contract
+            LivingCodemap.Infrastructure.Definitions
+            LivingCodemap.Manager.Contract
+            LivingCodemap.Access.Service
+            LivingCodemap.Engine.Analysis.Service
+            LivingCodemap.Manager.Service
+            LivingCodemap.Infrastructure.Hosting
+            LivingCodemap.Tool
+          )
+          for package_id in "${package_ids[@]}"; do
+            dotnet nuget push "artifacts/packages/${package_id}.${{ inputs.version }}.nupkg" \
+              --api-key "${{ steps.nuget.outputs.NUGET_API_KEY }}" \
+              --source https://api.nuget.org/v3/index.json \
+              --skip-duplicate
+          done
