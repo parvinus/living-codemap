@@ -10,19 +10,15 @@ This repository is an initial scaffold. The package, local container, C# analyze
 
 ## Design goals
 
-- Work with projects that are not related to Prophet-Bot.
-- Install through a package instead of copying source into the target project.
+- Install through a package without copying Living Codemap source.
 - Run the codemap database locally through Docker.
-- Keep each project's index separate.
+- Keep each code index separate.
 - Support local embeddings and offline indexing.
-- Help an agent choose between reuse, extension, and new code.
-
-## Prophet-Bot integration
-
-Prophet-Bot will use Living Codemap through a project adapter and the published package. Prophet-Bot rules must not become dependencies of the Living Codemap core.
+- Rank existing code for reuse, extension, or replacement.
+- Keep source code and code metadata on the user's machine.
 
 ## License
 
-Living Codemap uses Apache License 2.0 with the Commons Clause condition. This permits use in a larger commercial product, but does not permit selling Living Codemap itself or a substantially similar re-release as a standalone product.
+Living Codemap uses Apache License 2.0 with the Commons Clause condition. The license permits use and modification, but it does not permit selling Living Codemap itself or a substantially similar standalone re-release.
 
 This is source-available licensing, not OSI-approved open-source licensing. Review the license with qualified legal counsel before the first public release.

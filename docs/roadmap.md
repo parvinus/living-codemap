@@ -7,7 +7,7 @@
 - [ ] Build the reusable package and C# analyzer.
 - [ ] Build the local vector database container.
 - [ ] Build the local agent query service.
-- [ ] Publish a package for independent projects.
-- [ ] Add the Prophet-Bot project adapter and integrate the package.
+- [ ] Publish the Living Codemap package.
+- [ ] Publish local installation and upgrade instructions.
 
 Living Codemap is source-available. It is not OSI-approved open-source software because the Commons Clause restricts selling the software itself.
