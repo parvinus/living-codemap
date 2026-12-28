@@ -2,30 +2,68 @@
 
 Living Codemap is a local code-reuse map for AI coding agents.
 
-It indexes a selected project on the user's machine and stores symbol metadata and file hashes in a project-local codemap file. Vector embeddings and database storage are planned for later phases. It does not send source code or code metadata to a remote service.
+It indexes a C# solution and records symbols, file hashes, call relationships, inheritance relationships, tags, and local search vectors. It does not send source code or code metadata to a remote service.
 
-## Status
+## Features
 
-Phase 1 has a working C# solution indexer. It extracts public and internal types, methods, properties, and fields. It writes a local JSON codemap. The vector database, local embeddings, and agent query service will be added in later phases.
+- Roslyn-based C# symbol extraction.
+- Stable symbol identifiers and source locations.
+- Calls, references, creation, inheritance, implementation, and override relationships.
+- Deterministic local feature-hash embeddings. No model download or remote embedding API is required.
+- A project-local JSON store for a zero-service workflow.
+- PostgreSQL with pgvector for HNSW vector retrieval.
+- A Docker Compose database that binds to localhost only.
+- Query recommendations: `ReuseExact`, `ExtendExisting`, or `WriteNew`.
+- A freshness command that reports stale and missing source files.
+- JSON query output for agent integration.
 
-## Run the indexer
+## Build
 
-From the repository root, run:
+```powershell
+dotnet build LivingCodemap.slnx -c Release
+```
+
+## Index to a local file
 
 ```powershell
 dotnet run --project src\Client.LivingCodemap.Cli\Client.LivingCodemap.Cli.csproj -- index --solution LivingCodemap.slnx
 ```
 
-The command writes `.living-codemap\codemap.json` beside the solution. Use `--output` to select another local path.
+The command writes `.living-codemap\codemap.json` beside the solution. Use `--output` to select another path.
 
-## Design goals
+## Query
 
-- Install through a package without copying Living Codemap source.
-- Run the codemap database locally through Docker.
-- Keep each code index separate.
-- Support local embeddings and offline indexing.
-- Rank existing code for reuse, extension, or replacement.
-- Keep source code and code metadata on the user's machine.
+```powershell
+dotnet run --project src\Client.LivingCodemap.Cli\Client.LivingCodemap.Cli.csproj -- query --text "find vector similarity search"
+```
+
+Add `--json` to return structured output for an agent.
+
+## Check freshness
+
+```powershell
+dotnet run --project src\Client.LivingCodemap.Cli\Client.LivingCodemap.Cli.csproj -- status
+```
+
+## Install as a local .NET tool
+
+```powershell
+dotnet pack LivingCodemap.slnx -c Release -o artifacts\packages
+dotnet tool install --global LivingCodemap.Tool --add-source artifacts\packages --version 0.1.0-alpha.1
+living-codemap help
+```
+
+## PostgreSQL and pgvector
+
+See [local storage](docs/local-storage.md) for Docker startup, connection, indexing, query, and removal steps.
+
+## Privacy boundary
+
+- Living Codemap stores code metadata on the local machine.
+- The Docker port binds to `127.0.0.1`.
+- The PostgreSQL provider rejects non-local hosts.
+- The embedding generator runs locally.
+- The default workflow does not include telemetry or remote synchronization.
 
 ## License
 

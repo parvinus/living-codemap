@@ -3,4 +3,7 @@
 	<AssemblyName>LivingCodemap.Manager.Contract</AssemblyName>
 	<RootNamespace>LivingCodemap.Manager.Contract</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+	<ProjectReference Include="..\Access.LivingCodemap.Contract\Access.LivingCodemap.Contract.csproj" />
+  </ItemGroup>
 </Project>

@@ -1,0 +1,71 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  LIVING_CODEMAP_POSTGRES_PASSWORD: ci-local-password
+  LIVING_CODEMAP_CONNECTION_STRING: Host=localhost;Port=55432;Database=livingcodemap;Username=livingcodemap;Password=ci-local-password
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Validate Docker Compose
+        run: docker compose config --quiet
+
+      - name: Start local pgvector
+        run: docker compose up -d database
+
+      - name: Wait for PostgreSQL
+        shell: bash
+        run: |
+          for attempt in {1..30}; do
+            if docker compose exec -T database pg_isready -U livingcodemap -d livingcodemap; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose logs database
+          exit 1
+
+      - name: Build
+        run: dotnet build LivingCodemap.slnx -c Release
+
+      - name: Validate file store
+        shell: bash
+        run: |
+          dotnet run --project src/Client.LivingCodemap.Cli/Client.LivingCodemap.Cli.csproj -c Release -- index --solution LivingCodemap.slnx
+          dotnet run --project src/Client.LivingCodemap.Cli/Client.LivingCodemap.Cli.csproj -c Release -- query --text "search symbols by vector similarity" --limit 3 --json
+          dotnet run --project src/Client.LivingCodemap.Cli/Client.LivingCodemap.Cli.csproj -c Release -- status --json
+
+      - name: Validate pgvector store
+        shell: bash
+        run: |
+          dotnet run --project src/Client.LivingCodemap.Cli/Client.LivingCodemap.Cli.csproj -c Release -- index --solution LivingCodemap.slnx --provider postgres
+          dotnet run --project src/Client.LivingCodemap.Cli/Client.LivingCodemap.Cli.csproj -c Release -- query --provider postgres --text "search symbols by vector similarity" --limit 3 --json
+          dotnet run --project src/Client.LivingCodemap.Cli/Client.LivingCodemap.Cli.csproj -c Release -- status --provider postgres --json
+
+      - name: Pack
+        run: dotnet pack LivingCodemap.slnx -c Release -o artifacts/packages --no-build
+
+      - name: Install packaged tool
+        shell: bash
+        run: |
+          dotnet tool install --tool-path .tools LivingCodemap.Tool --version 0.1.0-alpha.1 --add-source artifacts/packages
+          .tools/living-codemap help
+
+      - name: Stop local services
+        if: always()
+        run: docker compose down

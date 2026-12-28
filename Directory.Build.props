@@ -6,5 +6,21 @@
 	<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
 	<AnalysisLevel>latest</AnalysisLevel>
 	<LangVersion>latest</LangVersion>
+	<Version>0.1.0-alpha.1</Version>
+	<Authors>Parvinus</Authors>
+	<Company>Living Codemap</Company>
+	<Description>Local code structure and vector retrieval for AI coding agents.</Description>
+	<PackageProjectUrl>https://github.com/parvinus/living-codemap</PackageProjectUrl>
+	<RepositoryUrl>https://github.com/parvinus/living-codemap</RepositoryUrl>
+	<RepositoryType>git</RepositoryType>
+	<PackageReadmeFile>README.md</PackageReadmeFile>
+	<PackageLicenseFile>LICENSE-COMMONS-CLAUSE.txt</PackageLicenseFile>
+	<PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
+	<PackageTags>code-map;roslyn;vector-search;ai-agents</PackageTags>
   </PropertyGroup>
+  <ItemGroup>
+	<None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" Visible="false" />
+	<None Include="$(MSBuildThisFileDirectory)LICENSE-APACHE-2.0.txt" Pack="true" PackagePath="\" Visible="false" />
+	<None Include="$(MSBuildThisFileDirectory)LICENSE-COMMONS-CLAUSE.txt" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
 </Project>

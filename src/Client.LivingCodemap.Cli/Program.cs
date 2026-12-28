@@ -1,12 +1,7 @@
-using LivingCodemap.Access.Service;
 using LivingCodemap.Client.Cli;
-using LivingCodemap.Infrastructure.Analyzers;
-using LivingCodemap.Manager.Service;
+using LivingCodemap.Infrastructure.Hosting;
 
-var symbolIndexer = new RoslynSolutionSymbolIndexer();
-var storeFactory = new FileCodeMapStoreFactory();
-var indexService = new LivingCodemapIndexService(symbolIndexer, storeFactory);
-var application = new CliApplication(indexService);
+var application = new CliApplication(LivingCodemapHost.CreateService());
 
 try
 {

@@ -4,6 +4,8 @@
 	<RootNamespace>LivingCodemap.Access.Service</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+	<PackageReference Include="Npgsql" />
+	<PackageReference Include="Pgvector" />
 	<ProjectReference Include="..\Access.LivingCodemap.Contract\Access.LivingCodemap.Contract.csproj" />
 	<ProjectReference Include="..\Infrastructure.LivingCodemap.Definitions\Infrastructure.LivingCodemap.Definitions.csproj" />
   </ItemGroup>

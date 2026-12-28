@@ -6,6 +6,8 @@ obj/
 *.suo
 .env
 .env.*
+!.env.example
 data/
 .living-codemap/
 *.db
+artifacts/

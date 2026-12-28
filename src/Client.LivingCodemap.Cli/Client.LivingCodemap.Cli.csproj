@@ -3,13 +3,15 @@
 	<OutputType>Exe</OutputType>
 	<AssemblyName>LivingCodemap.Client.Cli</AssemblyName>
 	<RootNamespace>LivingCodemap.Client.Cli</RootNamespace>
+	<PackAsTool>true</PackAsTool>
+	<ToolCommandName>living-codemap</ToolCommandName>
+	<PackageId>LivingCodemap.Tool</PackageId>
   </PropertyGroup>
   <ItemGroup>
 	<PackageReference Include="Microsoft.Build.Framework" ExcludeAssets="runtime" PrivateAssets="all" />
 	<PackageReference Include="Microsoft.NET.StringTools" ExcludeAssets="runtime" PrivateAssets="all" />
-	<ProjectReference Include="..\Access.LivingCodemap.Service\Access.LivingCodemap.Service.csproj" />
-	<ProjectReference Include="..\Infrastructure.LivingCodemap.Analyzers\Infrastructure.LivingCodemap.Analyzers.csproj" />
+	<ProjectReference Include="..\Infrastructure.LivingCodemap.Definitions\Infrastructure.LivingCodemap.Definitions.csproj" />
+	<ProjectReference Include="..\Infrastructure.LivingCodemap.Hosting\Infrastructure.LivingCodemap.Hosting.csproj" />
 	<ProjectReference Include="..\Manager.LivingCodemap.Contract\Manager.LivingCodemap.Contract.csproj" />
-	<ProjectReference Include="..\Manager.LivingCodemap.Service\Manager.LivingCodemap.Service.csproj" />
   </ItemGroup>
 </Project>

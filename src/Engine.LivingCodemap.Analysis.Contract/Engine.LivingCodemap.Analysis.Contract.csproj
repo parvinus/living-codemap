@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+	<AssemblyName>LivingCodemap.Engine.Analysis.Contract</AssemblyName>
+	<RootNamespace>LivingCodemap.Engine.Analysis.Contract</RootNamespace>
+  </PropertyGroup>
+</Project>
