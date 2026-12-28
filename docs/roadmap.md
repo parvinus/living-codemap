@@ -14,7 +14,7 @@
 - [x] Add structured JSON output for agent integration.
 - [x] Validate the packed .NET tool in an isolated directory.
 - [x] Add CI validation for build, package, file storage, Docker, and pgvector.
-- [ ] Confirm the first CI run completes the Docker and pgvector runtime validation.
+- [x] Confirm CI completes Docker and pgvector runtime validation (run `52376359565`).
 - [ ] Publish the Living Codemap package.
 
 Living Codemap is source-available. It is not OSI-approved open-source software because the Commons Clause restricts selling the software itself.
