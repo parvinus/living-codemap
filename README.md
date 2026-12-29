@@ -65,27 +65,6 @@ See [local storage](docs/local-storage.md) for Docker startup, connection, index
 - The embedding generator runs locally.
 - The default workflow does not include telemetry or remote synchronization.
 
-## Publish packages
-
-Living Codemap supports NuGet.org trusted publishing and a local API-key fallback.
-
-For trusted publishing, create a NuGet.org policy with these values:
-
-- Repository owner: `parvinus`
-- Repository: `living-codemap`
-- Workflow file: `publish-nuget.yml`
-- Environment: leave empty
-
-Then run the **Publish NuGet packages** workflow and enter the NuGet.org profile name and version.
-
-For local publishing, set `NUGET_API_KEY` in the current PowerShell process and run:
-
-```powershell
-.\.scripts\publish-nuget.ps1
-```
-
-The script requires a clean working tree. It packs and publishes packages in dependency order. It does not store credentials.
-
 ## License
 
 Living Codemap uses Apache License 2.0 with the Commons Clause condition. The license permits use and modification, but it does not permit selling Living Codemap itself or a substantially similar standalone re-release.
